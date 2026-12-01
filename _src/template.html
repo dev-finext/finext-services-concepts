@@ -1,0 +1,718 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FINEXT · 5 אפשרויות לסקשן השירותים</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+/*IMGVARS*/
+  --ink:#1b1a1d;
+  --ink-2:#3b383f;
+  --muted:#76727a;
+  --line:#e7e4ea;
+  --bg:#ffffff;
+  --bg-soft:#f5f4f3;
+  --purple:#8a3fd6;
+  --glass-top:#f4f3ef;
+  --glass-bot:#eeeaf3;
+  --card-shadow:0 1px 0 #fff inset,0 18px 40px -22px rgba(64,40,92,.28),0 2px 6px rgba(30,20,40,.05);
+  --r:22px;
+  --ease:cubic-bezier(.22,.7,.2,1);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Heebo,Arial,sans-serif;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:inherit}
+
+/* ───────── shared design-system pieces (from the designer's file) ───────── */
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:15px;font-weight:400;color:var(--ink-2);margin:0 0 26px}
+.eyebrow svg{width:9px;height:14px;flex:none}
+.h2{font-size:clamp(32px,3.6vw,50px);line-height:1.12;letter-spacing:-.025em;font-weight:500;margin:0}
+.h2 em{font-style:normal;color:var(--muted)}
+.btn{display:inline-flex;align-items:center;gap:10px;height:44px;padding:0 20px 0 18px;border-radius:999px;border:1px solid #e3e1e5;background:#fff;font-size:15px;text-decoration:none;white-space:nowrap;transition:background .25s,border-color .25s,transform .25s var(--ease)}
+.btn:hover{border-color:#cfcbd3;transform:translateY(-1px)}
+.btn .ic{width:22px;height:22px;flex:none}
+.btn-main{height:52px;padding:0 24px 0 22px;background:var(--ink);border-color:var(--ink);color:#fff;font-size:16px}
+.btn-main:hover{background:#000;border-color:#000}
+.glass{border-radius:var(--r);background:#fff;padding:6px;box-shadow:var(--card-shadow)}
+.glass>.img{border-radius:calc(var(--r) - 5px);background-color:var(--glass-top);background-image:linear-gradient(var(--glass-top),var(--glass-bot));background-size:cover;background-position:center;background-repeat:no-repeat}
+.img.platform{background-image:var(--g-platform)}
+.img.maint{background-image:var(--g-maint)}
+.img.ai{background-image:var(--g-ai)}
+.img.commerce{background-image:var(--g-commerce)}
+.wrap{max-width:1280px;margin:0 auto;padding:0 40px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* ───────── presenter chrome (not part of the designs) ───────── */
+.deck-nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.86);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid var(--line)}
+.deck-nav .wrap{display:flex;align-items:center;gap:18px;height:60px}
+.deck-nav b{font-weight:600;font-size:15px;letter-spacing:-.01em;margin-inline-end:auto}
+.deck-nav b span{color:var(--muted);font-weight:400}
+.deck-nav a{font-size:14px;text-decoration:none;color:var(--ink-2);padding:7px 14px;border-radius:999px;border:1px solid transparent;transition:.2s}
+.deck-nav a:hover,.deck-nav a.on{border-color:var(--line);background:#fff}
+.deck-nav a i{font-style:normal;color:var(--purple);margin-inline-start:4px;font-weight:600}
+.intro-deck{padding:72px 0 56px;border-bottom:1px solid var(--line)}
+.intro-deck h1{font-size:clamp(30px,3.4vw,44px);font-weight:500;letter-spacing:-.025em;line-height:1.15;margin:0 0 16px;max-width:820px}
+.intro-deck p{color:var(--muted);font-size:17px;line-height:1.75;max-width:720px;margin:0}
+.intro-deck ul{list-style:none;padding:0;margin:34px 0 0;display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.intro-deck li{border:1px solid var(--line);border-radius:16px;padding:16px 18px;font-size:14px;line-height:1.55;color:var(--muted)}
+.intro-deck li b{display:block;color:var(--ink);font-weight:600;font-size:15px;margin-bottom:4px}
+.intro-deck li i{font-style:normal;color:var(--purple);font-weight:600;margin-inline-end:6px}
+.label{display:flex;align-items:baseline;gap:16px;padding:22px 0;border-bottom:1px dashed #d9d5dd;font-size:14px;color:var(--muted)}
+.label strong{font-size:13px;font-weight:600;color:#fff;background:var(--purple);border-radius:999px;padding:3px 11px;letter-spacing:.02em;white-space:nowrap}
+.label span b{color:var(--ink);font-weight:600}
+.concept{scroll-margin-top:60px}
+
+/* ═════════ 1 · STAGE ═════════ */
+.A{background:var(--bg-soft);padding:0 0 140px}
+.A-head{display:grid;grid-template-columns:1.15fr .85fr;gap:80px;align-items:end;padding:110px 0 64px}
+.A-head p{font-size:18px;line-height:1.75;color:var(--muted);margin:0 0 28px;max-width:440px}
+.A-proof{display:flex;gap:34px;margin:0;padding:0;list-style:none}
+.A-proof li{display:flex;flex-direction:column;gap:2px}
+.A-proof b{font-size:30px;font-weight:500;letter-spacing:-.03em;line-height:1;font-variant-numeric:tabular-nums}
+.A-proof span{font-size:13px;color:var(--muted)}
+.A-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:88px;border-top:1px solid #e2dfe4}
+.A-item{padding:56px 0 60px;border-bottom:1px solid #e2dfe4;transition:opacity .4s}
+.A-item:last-child{border-bottom:0}
+.A-list.has-active .A-item:not(.on){opacity:.4}
+.A-top{display:flex;align-items:baseline;gap:18px;margin-bottom:18px}
+.A-num{font-size:15px;color:var(--purple);font-weight:500;font-variant-numeric:tabular-nums;min-width:26px}
+.A-item h3{font-size:clamp(30px,2.8vw,42px);font-weight:500;letter-spacing:-.025em;line-height:1.08;margin:0}
+.A-item .lead{font-size:19px;line-height:1.65;color:var(--ink);margin:0 0 34px;max-width:560px;padding-inline-start:44px}
+.A-facts{display:grid;grid-template-columns:1.1fr 1fr;gap:20px 36px;margin:0 0 30px;padding-inline-start:44px}
+.A-facts>div{border-top:1px solid #e2dfe4;padding-top:16px}
+.A-facts h4{font-size:13px;font-weight:500;color:var(--muted);margin:0 0 10px}
+.A-facts p{margin:0;font-size:15px;line-height:1.7;color:var(--ink-2)}
+.A-facts ul{list-style:none;margin:0;padding:0;font-size:15px;line-height:1.9;color:var(--ink-2)}
+.A-facts li:before{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:linear-gradient(135deg,#c79bf0,#8fc2f5);margin-inline-end:10px;vertical-align:middle}
+.A-facts .wide{grid-column:1/-1;display:grid;grid-template-columns:1.1fr 1fr;gap:36px}
+.A-facts .names{font-size:16px;color:var(--ink);line-height:1.7}
+.A-facts .names i{font-style:normal;color:#c9c4ce;margin:0 8px}
+.A-facts .tech{font-size:14px;color:var(--muted);line-height:1.7;direction:ltr;text-align:right}
+.A-out{display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding-inline-start:44px}
+.A-out q{quotes:none;font-size:15px;color:var(--ink-2);line-height:1.6;max-width:380px}
+.A-out q:before{content:"התוצאה: ";color:var(--purple);font-weight:500}
+.A-stage{position:sticky;top:96px;height:min(660px,calc(100vh - 130px));align-self:start;margin-top:40px}
+.A-stage .glass{height:100%;position:relative}
+.A-stage .img{position:absolute;inset:6px;opacity:0;transition:opacity .5s}
+.A-stage .img.on{opacity:1}
+.A-tag{position:absolute;inset-inline:22px;bottom:22px;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 16px 14px 18px;border-radius:14px;background:rgba(255,255,255,.62);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);box-shadow:inset 0 0 0 1px rgba(255,255,255,.85)}
+.A-tag b{font-size:16px;font-weight:500;letter-spacing:-.01em}
+.A-tag b span{display:inline-block;unicode-bidi:isolate;color:var(--purple);margin-inline-end:10px;font-variant-numeric:tabular-nums}
+.A-dots{display:flex;gap:6px}
+.A-dots button{width:30px;height:30px;border-radius:50%;border:0;background:transparent;display:grid;place-items:center;padding:0}
+.A-dots button i{width:7px;height:7px;border-radius:50%;background:rgba(30,20,40,.18)}
+.A-dots button.on i{background:var(--ink)}
+.A-dots button:focus-visible{outline:2px solid var(--purple)}
+.A-inline{display:none}
+.A-foot{display:flex;justify-content:space-between;align-items:center;gap:30px;margin-top:64px;padding:30px 34px;border-radius:var(--r);background:#fff;box-shadow:var(--card-shadow)}
+.A-foot p{margin:0;font-size:18px;line-height:1.6;color:var(--ink)}
+.A-foot p span{display:block;color:var(--muted);font-size:15px}
+
+/* ═════════ 2 · PROBLEM FIRST ═════════ */
+.B{background:#fff;padding:110px 0 130px}
+.B-head{max-width:760px;margin-bottom:54px}
+.B-head p{font-size:18px;line-height:1.75;color:var(--muted);margin:22px 0 0;max-width:600px}
+.B-chips{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 50px}
+.chip{height:46px;padding:0 20px;border-radius:999px;border:1px solid #e3e1e5;background:#fff;font-size:15px;transition:background .25s,color .25s,border-color .25s,box-shadow .3s}
+.chip:hover{border-color:#c9c4ce}
+.chip[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink);box-shadow:0 10px 24px -12px rgba(0,0,0,.5)}
+.B-body{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.6fr);gap:40px;align-items:stretch}
+.B-answer{border-radius:var(--r);background:linear-gradient(160deg,#f6f5f2,#f0ecf4);padding:38px 38px 34px;display:flex;flex-direction:column;position:relative;overflow:hidden}
+.B-answer:after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(255,255,255,.9);pointer-events:none}
+.B-answer small{font-size:13px;color:var(--muted);margin-bottom:14px;display:block}
+.B-answer h3{font-size:28px;font-weight:500;letter-spacing:-.02em;line-height:1.2;margin:0 0 18px}
+.B-answer p{font-size:16px;line-height:1.8;color:var(--ink-2);margin:0 0 22px}
+.B-steps{list-style:none;padding:0;margin:0 0 30px;display:grid;gap:12px}
+.B-steps li{display:grid;grid-template-columns:28px 1fr;gap:10px;font-size:15px;line-height:1.6;color:var(--ink-2)}
+.B-steps li span{width:24px;height:24px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:12px;font-weight:600;box-shadow:0 2px 6px rgba(60,30,90,.1)}
+.B-answer .btn{margin-top:auto;align-self:flex-start}
+.B-fade{transition:opacity .35s var(--ease),transform .45s var(--ease)}
+.B-fade.out{opacity:0;transform:translateY(8px)}
+.B-cards{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+.B-card{display:flex;flex-direction:column;gap:14px;transition:opacity .5s var(--ease),transform .5s var(--ease),filter .5s}
+.B-card .glass{position:relative}
+.B-card .img{aspect-ratio:16/11}
+.B-card .badge{position:absolute;top:18px;inset-inline-start:18px;background:rgba(255,255,255,.75);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-radius:999px;font-size:12px;padding:6px 12px;font-weight:500;opacity:0;transform:translateY(-4px);transition:.4s var(--ease)}
+.B-card.match .badge{opacity:1;transform:none}
+.B-card h4{font-size:21px;font-weight:500;letter-spacing:-.015em;margin:0 6px}
+.B-card p{margin:-6px 6px 0;font-size:14px;line-height:1.6;color:var(--muted)}
+.B-cards.filtering .B-card:not(.match){opacity:.35;filter:grayscale(.7)}
+.B-cards.filtering .B-card.match .glass{box-shadow:0 0 0 1.5px #c9a6ef,var(--card-shadow)}
+
+/* ═════════ 3 · EXPANDING GLASS ═════════ */
+.C{background:var(--bg-soft);padding:110px 0 130px}
+.C-head{display:flex;justify-content:space-between;align-items:end;gap:40px;margin-bottom:56px}
+.C-head p{font-size:17px;line-height:1.75;color:var(--muted);max-width:380px;margin:0}
+.C-row{display:flex;gap:16px;height:620px}
+.C-panel{flex:1;min-width:0;position:relative;border-radius:var(--r);background:#fff;padding:6px;box-shadow:var(--card-shadow);transition:flex .8s var(--ease);cursor:pointer;text-align:start;border:0}
+.C-panel.on{flex:3.1;cursor:default}
+.C-panel .img{position:absolute;inset:6px;border-radius:calc(var(--r) - 5px);background-size:cover;background-position:center;transition:transform 1.2s var(--ease)}
+.C-panel:not(.on):hover .img{transform:scale(1.03)}
+.C-panel .clip{position:absolute;inset:6px;border-radius:calc(var(--r) - 5px);overflow:hidden}
+.C-tab{position:absolute;inset:auto 0 0 0;padding:60px 24px 26px;background:linear-gradient(rgba(246,244,248,0),rgba(246,244,248,.92) 55%);display:flex;flex-direction:column;gap:6px;transition:opacity .4s}
+.C-tab span{font-size:13px;color:var(--muted)}
+.C-tab b{font-size:21px;font-weight:500;letter-spacing:-.015em;line-height:1.2}
+.C-panel.on .C-tab{opacity:0;pointer-events:none}
+.C-frost{position:absolute;inset-inline-start:22px;bottom:22px;width:min(440px,calc(100% - 44px));padding:30px 30px 26px;border-radius:18px;background:rgba(255,255,255,.58);backdrop-filter:blur(22px) saturate(1.5);-webkit-backdrop-filter:blur(22px) saturate(1.5);box-shadow:inset 0 0 0 1px rgba(255,255,255,.85),0 20px 40px -20px rgba(60,30,90,.25);opacity:0;transform:translateY(16px);transition:opacity .45s var(--ease),transform .6s var(--ease);pointer-events:none}
+.C-panel.on .C-frost{opacity:1;transform:none;transition-delay:.35s;pointer-events:auto}
+.C-frost small{font-size:13px;color:var(--muted)}
+.C-frost h3{font-size:30px;font-weight:500;letter-spacing:-.022em;line-height:1.12;margin:6px 0 12px}
+.C-frost p{font-size:15.5px;line-height:1.7;color:var(--ink-2);margin:0 0 16px}
+.C-frost dl{margin:0 0 20px;display:grid;grid-template-columns:auto 1fr;gap:8px 14px;font-size:14px;line-height:1.6}
+.C-frost dt{color:var(--muted)}
+.C-frost dd{margin:0;color:var(--ink)}
+.C-foot{display:flex;justify-content:center;margin-top:56px}
+
+/* ═════════ 4 · DARK STACK ═════════ */
+.D{background:#1c1b1e;color:#f3f1f5;padding:120px 0 130px;position:relative;overflow:hidden}
+.D:before{content:"";position:absolute;width:900px;height:900px;border-radius:50%;inset-inline-start:-300px;top:-380px;background:radial-gradient(closest-side,rgba(155,110,220,.18),transparent);pointer-events:none}
+.D .eyebrow{color:#c9c4ce}
+.D-head{display:grid;grid-template-columns:1.2fr .8fr;gap:60px;align-items:end;margin-bottom:64px;position:relative}
+.D-head p{font-size:17px;line-height:1.75;color:#a7a2ad;margin:0}
+.D .h2 em{color:#8e8994}
+.D-stack{position:relative;display:grid;gap:14px}
+.D-layer{border-radius:var(--r);background:linear-gradient(180deg,rgba(255,255,255,.075),rgba(255,255,255,.035));box-shadow:inset 0 0 0 1px rgba(255,255,255,.09);overflow:hidden;transition:background .4s,box-shadow .4s}
+.D-layer:hover{box-shadow:inset 0 0 0 1px rgba(255,255,255,.16)}
+.D-layer.on{background:linear-gradient(180deg,rgba(255,255,255,.1),rgba(255,255,255,.045));box-shadow:inset 0 0 0 1px rgba(205,170,245,.3)}
+.D-bar{width:100%;display:grid;grid-template-columns:70px 92px minmax(0,1fr) minmax(0,1.1fr) 44px;align-items:center;gap:28px;padding:18px 26px 18px 18px;background:none;border:0;text-align:start;color:inherit}
+.D-idx{font-size:13px;color:#8e8994;font-variant-numeric:tabular-nums}
+.D-thumb{width:92px;height:64px;border-radius:12px;background-size:cover;background-position:center;box-shadow:0 0 0 3px rgba(255,255,255,.95)}
+.D-bar h3{font-size:clamp(22px,2vw,28px);font-weight:500;letter-spacing:-.02em;margin:0;line-height:1.15}
+.D-bar .line{font-size:15px;color:#a7a2ad;line-height:1.55}
+.D-plus{width:40px;height:40px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(255,255,255,.22);position:relative;justify-self:end;transition:transform .5s var(--ease),background .3s}
+.D-plus:before,.D-plus:after{content:"";position:absolute;inset:0;margin:auto;width:13px;height:1.5px;background:#fff;border-radius:2px}
+.D-plus:after{transform:rotate(90deg);transition:transform .5s var(--ease)}
+.D-layer.on .D-plus{background:#fff}
+.D-layer.on .D-plus:before{background:#1c1b1e}
+.D-layer.on .D-plus:after{transform:rotate(0);background:#1c1b1e}
+.D-more{display:grid;grid-template-rows:0fr;transition:grid-template-rows .65s var(--ease)}
+.D-layer.on .D-more{grid-template-rows:1fr}
+.D-more>div{overflow:hidden}
+.D-in{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr) minmax(0,1fr);gap:40px;padding:12px 26px 30px 26px;margin-inline-start:162px}
+.D-big{border-radius:16px;background:#fff;padding:5px}
+.D-big div{aspect-ratio:4/3;border-radius:12px;background-size:cover;background-position:center}
+.D-in h4{font-size:13px;color:#8e8994;font-weight:400;margin:0 0 10px}
+.D-in p{margin:0 0 20px;font-size:15px;line-height:1.75;color:#ddd9e1}
+.D-in ul{list-style:none;padding:0;margin:0 0 22px;display:flex;flex-wrap:wrap;gap:8px}
+.D-in li{font-size:13px;padding:6px 12px;border-radius:999px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.16);color:#e8e5eb}
+.D .btn{background:transparent;color:#fff;border-color:rgba(255,255,255,.25)}
+.D .btn:hover{border-color:rgba(255,255,255,.55)}
+.D-foot{display:flex;justify-content:space-between;align-items:center;gap:30px;margin-top:56px;position:relative}
+.D-foot p{margin:0;color:#a7a2ad;font-size:16px;line-height:1.7}
+.D .btn-main{background:#fff;color:var(--ink);border-color:#fff}
+.D .btn-main:hover{background:#efeaf5}
+
+/* ═════════ 5 · CLASSIC ═════════ */
+.E{background:#fff;padding:0 0 130px}
+.E-head{display:grid;grid-template-columns:1.2fr .8fr;gap:70px;align-items:end;padding:110px 0 60px}
+.E-head p{font-size:17px;line-height:1.75;color:var(--muted);margin:0 0 24px}
+.E-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.E-card{display:flex;flex-direction:column}
+.E-card .glass{margin-bottom:22px}
+.E-card .img{aspect-ratio:293/376}
+.E-card h3{font-size:22px;font-weight:500;letter-spacing:-.018em;line-height:1.2;margin:0 0 10px}
+.E-card p{font-size:15px;line-height:1.7;color:var(--muted);margin:0 0 14px}
+.E-card ul{list-style:none;margin:0 0 22px;padding:14px 0 0;border-top:1px solid var(--line);font-size:14px;line-height:1.95;color:var(--ink-2)}
+.E-card li:before{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:linear-gradient(135deg,#c79bf0,#8fc2f5);margin-inline-end:10px;vertical-align:middle}
+.E-card .btn{margin-top:auto;align-self:flex-start}
+.E-care{margin-top:90px;display:grid;grid-template-columns:.8fr 2.2fr;gap:50px;align-items:start}
+.E-care h3{font-size:28px;font-weight:500;letter-spacing:-.02em;line-height:1.2;margin:0 0 12px}
+.E-care>div>p{font-size:15px;line-height:1.7;color:var(--muted);margin:0}
+.E-care-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.E-c{background:var(--bg-soft);border-radius:18px;padding:26px 26px 28px;display:flex;flex-direction:column}
+.E-c .ico{width:54px;height:54px;border-radius:50%;background:#fff;display:grid;place-items:center;margin-bottom:34px;box-shadow:0 6px 16px -10px rgba(60,30,90,.3)}
+.E-c .ico svg{width:26px;height:26px}
+.E-c h4{font-size:19px;font-weight:500;letter-spacing:-.015em;margin:0 0 8px}
+.E-c p{font-size:14.5px;line-height:1.7;color:var(--muted);margin:0}
+.E-foot{display:flex;justify-content:center;margin-top:64px}
+
+.end{padding:60px 0 80px;text-align:center;color:var(--muted);font-size:14px}
+
+/* ───────── responsive ───────── */
+@media (max-width:1100px){
+  .intro-deck ul{grid-template-columns:1fr 1fr}
+  .A-grid{gap:56px}
+  .A-facts,.A-facts .wide{grid-template-columns:1fr}
+  .A-facts .wide{gap:20px}
+  .E-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 24px}
+  .E-care{grid-template-columns:1fr;gap:26px}
+  .E-head{grid-template-columns:1fr;gap:24px}
+  .D-bar{grid-template-columns:44px 80px minmax(0,1fr) 44px}
+  .D-bar .line{display:none}
+  .D-in{margin-inline-start:0;grid-template-columns:1fr 1fr}
+  .D-big{grid-column:1/-1;max-width:420px}
+}
+@media (max-width:860px){
+  .wrap{padding:0 20px}
+  .deck-nav b span{display:none}
+  .deck-nav .wrap{gap:4px;overflow-x:auto}
+  .deck-nav a{padding:6px 10px;font-size:13px;white-space:nowrap}
+  .deck-nav a .full{display:none}
+  .intro-deck{padding:44px 0 36px}
+  .intro-deck ul{grid-template-columns:1fr}
+  .label{flex-direction:column;gap:8px}
+  .A-head,.D-head{grid-template-columns:1fr;gap:20px;padding-top:0}
+  .A-head{padding:70px 0 40px}
+  .A-grid{grid-template-columns:1fr}
+  .A-stage{display:none}
+  .A-list.has-active .A-item:not(.on){opacity:1}
+  .A-inline{display:block;margin:0 0 26px}
+  .A-inline .img{aspect-ratio:4/3}
+  .A-item{padding:34px 0 38px}
+  .A-item .lead,.A-facts,.A-out{padding-inline-start:0}
+  .A-item .lead{font-size:17px}
+  .A-grid{border-top:0}
+  .A-proof{gap:22px}
+  .A-proof b{font-size:24px}
+  .A-foot{padding:24px}
+  .E{padding-bottom:80px}
+  .E-head{padding:70px 0 40px}
+  .E-care-cards{grid-template-columns:1fr}
+  .E-care{margin-top:60px}
+  .A-foot,.D-foot{flex-direction:column;align-items:flex-start}
+  .A,.B,.C,.D{padding-top:70px;padding-bottom:80px}
+  .A-head{gap:28px}
+  .A{padding-top:0}
+  .B-body{grid-template-columns:1fr}
+  .B-answer{order:2;padding:28px 24px}
+  .B-cards{grid-template-columns:1fr 1fr;gap:14px}
+  .B-card h4{font-size:17px}
+  .B-card p{display:none}
+  .chip{height:42px;font-size:14px;padding:0 16px}
+  .C-head{flex-direction:column;align-items:flex-start;gap:20px}
+  .C-row{flex-direction:column;height:auto}
+  .C-panel{flex:none;height:110px;transition:height .7s var(--ease)}
+  .C-panel.on{flex:none;height:auto}
+  .C-panel .img{background-position:center 40%}
+  .C-panel.on .img{position:relative;inset:auto;height:260px}
+  .C-panel.on .clip{display:none}
+  .C-panel .clip{display:block}
+  .C-frost{position:relative;inset:auto;width:auto;margin:-60px 12px 12px;transform:none;display:none}
+  .C-panel.on .C-frost{display:block}
+  .C-tab{flex-direction:row;align-items:center;gap:12px;padding:0 20px;height:100%;inset:6px;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.7) 60%);border-radius:calc(var(--r) - 5px)}
+  .D-bar{grid-template-columns:64px minmax(0,1fr) 40px;gap:16px;padding:14px}
+  .D-idx{display:none}
+  .D-thumb{width:64px;height:48px}
+  .D-in{grid-template-columns:1fr;gap:6px;padding:6px 14px 22px}
+}
+@media (max-width:560px){.E-grid{grid-template-columns:1fr}.E-card .img{aspect-ratio:4/3}}
+@media (prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="chev" viewBox="0 0 10 15"><path d="M8 1.5 2 7.5l6 6" fill="none" stroke="#8a3fd6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="caret" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="m13.5 8.5-3.5 3.5 3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<nav class="deck-nav" aria-label="ניווט בין קונספטים">
+  <div class="wrap">
+    <b>FINEXT <span>· סקשן "מה אנחנו עושים" · 5 אפשרויות</span></b>
+    <a href="#c1"><i>1</i> <span class="full">במה</span></a>
+    <a href="#c2"><i>2</i> <span class="full">מתחילים מהבעיה</span></a>
+    <a href="#c3"><i>3</i> <span class="full">זכוכית נפתחת</span></a>
+    <a href="#c4"><i>4</i> <span class="full">שכבות על כהה</span></a>
+    <a href="#c5"><i>5</i> <span class="full">קלאסי</span></a>
+  </div>
+</nav>
+
+<header class="intro-deck">
+  <div class="wrap">
+    <h1>חמש דרכים לספר מה FINEXT עושה, באותה שפת זכוכית של העיצוב.</h1>
+    <p>כל האפשרויות משתמשות באותם רינדורים, באותם כפתורים ובאותה טיפוגרפיה מהקובץ של המעצבת. מה שמשתנה הוא הדרך שבה המבקר פוגש את התוכן: כמה הוא קורא, במה הוא בוחר, ומה הוא זוכר. אפשרויות 1 עד 4 אינטראקטיביות, אז כדאי ללחוץ ולגלול. אפשרות 5 היא הבחירה הבטוחה.</p>
+    <ul>
+      <li><b><i>1</i>במה</b>תמונה אחת דביקה, הטקסט גולל לידה, עם פרויקטים אמיתיים בכל תחום.</li>
+      <li><b><i>2</i>מתחילים מהבעיה</b>המבקר בוחר את הכאב שלו, והסקשן מצביע על הפתרון.</li>
+      <li><b><i>3</i>זכוכית נפתחת</b>ארבעה לוחות זכוכית. הנבחר נפתח ומציג כרטיס זכוכית חלבית.</li>
+      <li><b><i>4</i>שכבות על כהה</b>ארבעת התחומים כשכבות של מערכת אחת, ברקע הכהה של האתר.</li>
+      <li><b><i>5</i>קלאסי</b>ארבעה כרטיסים בשורה ושורת ליווי ותחזוקה. בטוח, נקי ופשוט לבנייה.</li>
+    </ul>
+  </div>
+</header>
+
+<!-- ═════════════════════════ 1 ═════════════════════════ -->
+<section class="concept A" id="c1" aria-labelledby="A-t">
+  <div class="wrap">
+    <div class="label"><strong>אפשרות 1 · במה</strong><span><b>הרעיון:</b> רינדור זכוכית גדול ודביק, והטקסט גולל לידו ומחליף אותו. כל שירות מקבל עמוד שלם: למי זה מתאים, מה בונים, פרויקטים אמיתיים שבנינו, והתוצאה.</span></div>
+    <div class="A-head">
+      <div>
+        <p class="eyebrow"><svg><use href="#chev"/></svg>מה אנחנו עושים</p>
+        <h2 class="h2" id="A-t">ארבעה תחומים, צוות אחד.<br><em>מהרעיון ועד המערכת שעובדת כל יום.</em></h2>
+      </div>
+      <div>
+        <p>אנחנו מאפיינים, מפתחים ומלווים מוצרים דיגיטליים לארגונים, חנויות וסטארטאפים. כל פרויקט מתחיל באתגר העסקי, לא בטכנולוגיה.</p>
+        <ul class="A-proof">
+          <li><b>5,936</b><span>פרויקטים דיגיטליים</span></li>
+          <li><b>2010</b><span>שנת ההקמה</span></li>
+          <li><b>24/7</b><span>תמיכה אנושית</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="A-grid">
+      <div class="A-list" id="A-list">
+        <article class="A-item" data-i="0" id="A-0">
+          <div class="A-inline glass"><div class="img platform"></div></div>
+          <div class="A-top"><span class="A-num">01</span><h3>פיתוח פלטפורמות</h3></div>
+          <p class="lead">פלטפורמות בקוד Custom בקנה מידה ארגוני, מאתרי תדמית ועד פורטלים ומערכות Web מורכבות. בנויות סביב תהליכי העבודה שלכם, לא סביב תבנית.</p>
+          <div class="A-facts">
+            <div><h4>מתי זה מתאים</h4><p>כשהמערכת הקיימת כבר לא מספיקה, כשהעבודה רצה באקסלים, או כשיש רעיון שצריך להפוך למוצר.</p></div>
+            <div><h4>מה בונים</h4><ul><li>מערכות Web ומערכות ניהול</li><li>פורטלים ללקוחות ולעובדים</li><li>אפליקציות</li><li>אתרי תדמית מורכבים</li></ul></div>
+            <div class="wide"><div><h4>בנינו, בין השאר, עבור</h4><div class="names">Novidea<i>/</i>Verix<i>/</i>מפה לשם<i>/</i>NSO</div></div><div><h4>טכנולוגיות</h4><div class="tech">Laravel · PHP · Node · Python · WordPress</div></div></div>
+          </div>
+          <div class="A-out"><q>תהליך עבודה מדויק, שליטה בנתונים ומערכת שגדלה יחד עם העסק.</q><a class="btn" href="#">קראו עוד<svg class="ic"><use href="#caret"/></svg></a></div>
+        </article>
+        <article class="A-item" data-i="1" id="A-1">
+          <div class="A-inline glass"><div class="img commerce"></div></div>
+          <div class="A-top"><span class="A-num">02</span><h3>eCommerce ומסחר</h3></div>
+          <p class="lead">חנויות WooCommerce ומערכות מסחר מותאמות, מהרכישה הראשונה ועד אינטגרציות ERP וסליקה. מה שהלקוח רואה מחובר למה שקורה במחסן.</p>
+          <div class="A-facts">
+            <div><h4>מתי זה מתאים</h4><p>כשמוכרים בכמה ערוצים, כשהזמנות מטופלות ידנית, או כשהחנות לא מדברת עם המלאי וה-ERP.</p></div>
+            <div><h4>מה בונים</h4><ul><li>חנויות WooCommerce ו-Shopify</li><li>מערכות הזמנות</li><li>סליקה ותשלומים</li><li>סנכרון מלאי ו-ERP</li></ul></div>
+            <div class="wide"><div><h4>בנינו, בין השאר, עבור</h4><div class="names">Trifolium<i>/</i>Gifted<i>/</i>חוות רום</div></div><div><h4>טכנולוגיות</h4><div class="tech">WooCommerce · Shopify · PHP · MySQL</div></div></div>
+          </div>
+          <div class="A-out"><q>מסע רכישה רציף, פחות עבודה ידנית ותמונה אחת של הזמנות ומלאי.</q><a class="btn" href="#">קראו עוד<svg class="ic"><use href="#caret"/></svg></a></div>
+        </article>
+        <article class="A-item" data-i="2" id="A-2">
+          <div class="A-inline glass"><div class="img ai"></div></div>
+          <div class="A-top"><span class="A-num">03</span><h3>דאטה ו-AI</h3></div>
+          <p class="lead">בינה מלאכותית, NLP ואוטומציה כשכבה פונקציונלית בתוך המוצר הדיגיטלי, לא כגימיק. עוזרים חכמים, ניתוח מסמכים ודשבורדים שעובדים על המידע שלכם.</p>
+          <div class="A-facts">
+            <div><h4>מתי זה מתאים</h4><p>כשהצוות מבזבז שעות על פעולות חוזרות, כשהמידע מפוזר, או כשקשה להפיק ממנו החלטות.</p></div>
+            <div><h4>מה בונים</h4><ul><li>עוזרי AI על המידע של הארגון</li><li>NLP וניתוח מסמכים</li><li>אוטומציה של תהליכים</li><li>דשבורדים ו-BI</li></ul></div>
+            <div class="wide"><div><h4>בנינו, בין השאר, עבור</h4><div class="names">Similari<i>/</i>Immopi</div></div><div><h4>טכנולוגיות</h4><div class="tech">Python · NLP · LLM APIs · MySQL</div></div></div>
+          </div>
+          <div class="A-out"><q>פחות עבודה ידנית, זמני טיפול קצרים יותר והחלטות שמבוססות על נתונים.</q><a class="btn" href="#">קראו עוד<svg class="ic"><use href="#caret"/></svg></a></div>
+        </article>
+        <article class="A-item" data-i="3" id="A-3">
+          <div class="A-inline glass"><div class="img maint"></div></div>
+          <div class="A-top"><span class="A-num">04</span><h3>ניהול ארגוני ותחזוקה</h3></div>
+          <p class="lead">פורטלים פנים-ארגוניים, אינטגרציות בין מערכות, אחסון ותחזוקה שוטפת עם ליווי אנושי 24/7. מי שבנה את המערכת נשאר איתכם.</p>
+          <div class="A-facts">
+            <div><h4>מתי זה מתאים</h4><p>כשאותו נתון מוקלד בכמה מקומות, כשמערכות לא מדברות זו עם זו, או כשאין מי שמלווה את המוצר אחרי ההשקה.</p></div>
+            <div><h4>מה בונים</h4><ul><li>אינטגרציות API, ERP ו-CRM</li><li>פורטלים פנים-ארגוניים</li><li>אחסון, גיבוי יומי וניטור</li><li>עדכוני אבטחה ופיתוח שוטף</li></ul></div>
+            <div class="wide"><div><h4>מה מקבלים</h4><div class="names">אותו צוות<i>/</i>אותו מספר טלפון<i>/</i>לאורך כל חיי המוצר</div></div><div><h4>טכנולוגיות</h4><div class="tech">Cloudflare · Cloudways · Nginx · SnapShooter</div></div></div>
+          </div>
+          <div class="A-out"><q>מידע מסונכרן, בלי כפילויות, וכתובת מקצועית אחת לאורך זמן.</q><a class="btn" href="#">קראו עוד<svg class="ic"><use href="#caret"/></svg></a></div>
+        </article>
+      </div>
+
+      <div class="A-stage">
+        <div class="glass">
+          <div class="img platform on" aria-hidden="true"></div>
+          <div class="img commerce" aria-hidden="true"></div>
+          <div class="img ai" aria-hidden="true"></div>
+          <div class="img maint" aria-hidden="true"></div>
+          <div class="A-tag">
+            <b id="A-tagtxt"><span>01</span>פיתוח פלטפורמות</b>
+            <div class="A-dots" role="group" aria-label="מעבר בין תחומים">
+              <button class="on" data-go="0" aria-label="פיתוח פלטפורמות"><i></i></button>
+              <button data-go="1" aria-label="eCommerce ומסחר"><i></i></button>
+              <button data-go="2" aria-label="דאטה ו-AI"><i></i></button>
+              <button data-go="3" aria-label="ניהול ארגוני ותחזוקה"><i></i></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="A-foot">
+      <p>לא בטוחים איפה אתם נכנסים?<span>מתחילים בשיחה על האתגר, ומגדירים יחד את הדרך.</span></p>
+      <a class="btn btn-main" href="#">בואו נדבר<svg class="ic"><use href="#caret"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════════════════════ 2 ═════════════════════════ -->
+<section class="concept B" id="c2" aria-labelledby="B-t">
+  <div class="wrap">
+    <div class="label"><strong>אפשרות 2 · מתחילים מהבעיה</strong><span><b>הרעיון:</b> לקוחות לא מחפשים "פיתוח פלטפורמות", הם מחפשים פתרון לכאב. המבקר בוחר מה מעכב אותו, והסקשן עונה מה נעשה ובאיזה תחום.</span></div>
+    <div class="B-head" style="margin-top:70px">
+      <p class="eyebrow"><svg><use href="#chev"/></svg>מה אנחנו עושים</p>
+      <h2 class="h2" id="B-t">מה מעכב אתכם היום?</h2>
+      <p>בחרו את המשפט שהכי מתאר את המצב אצלכם. נראה לכם איך היינו ניגשים לזה, ואיזה מארבעת התחומים שלנו נכנס לתמונה.</p>
+    </div>
+
+    <div class="B-chips" role="group" aria-label="בחרו אתגר" id="B-chips"></div>
+
+    <div class="B-body">
+      <div class="B-answer" aria-live="polite">
+        <div class="B-fade" id="B-fade">
+          <small id="B-tag">הגישה שלנו</small>
+          <h3 id="B-h"></h3>
+          <p id="B-p"></p>
+          <ol class="B-steps" id="B-steps"></ol>
+        </div>
+        <a class="btn btn-main" href="#">בואו נדבר על זה<svg class="ic"><use href="#caret"/></svg></a>
+      </div>
+      <div class="B-cards" id="B-cards">
+        <article class="B-card" data-s="0"><div class="glass"><div class="img platform"></div><span class="badge">מתאים לכם</span></div><h4>פיתוח פלטפורמות</h4><p>מערכות Web, פורטלים ואפליקציות בהתאמה מלאה.</p></article>
+        <article class="B-card" data-s="1"><div class="glass"><div class="img commerce"></div><span class="badge">מתאים לכם</span></div><h4>eCommerce ומסחר</h4><p>חנויות והזמנות שמחוברות למלאי, לתשלומים ול-ERP.</p></article>
+        <article class="B-card" data-s="2"><div class="glass"><div class="img ai"></div><span class="badge">מתאים לכם</span></div><h4>דאטה ו-AI</h4><p>עוזרים חכמים, ניתוח מסמכים, BI ואוטומציה.</p></article>
+        <article class="B-card" data-s="3"><div class="glass"><div class="img maint"></div><span class="badge">מתאים לכם</span></div><h4>ניהול ארגוני ותחזוקה</h4><p>אינטגרציות, ERP/CRM, ליווי ותחזוקה שוטפת.</p></article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════════════════════ 3 ═════════════════════════ -->
+<section class="concept C" id="c3" aria-labelledby="C-t">
+  <div class="wrap">
+    <div class="label"><strong>אפשרות 3 · זכוכית נפתחת</strong><span><b>הרעיון:</b> הרינדורים הם הגיבורים. ארבעה לוחות זכוכית בשורה; הלוח שנבחר מתרחב ומציג כרטיס "זכוכית חלבית" עם התוכן, כך שהמסר נשאר בתוך האסתטיקה.</span></div>
+    <div class="C-head" style="margin-top:70px">
+      <div>
+        <p class="eyebrow"><svg><use href="#chev"/></svg>מה אנחנו עושים</p>
+        <h2 class="h2" id="C-t">פלטפורמות, מסחר, דאטה ו-AI,<br><em>ומערכות שממשיכות לעבוד.</em></h2>
+      </div>
+      <p>בחרו תחום כדי לראות מה הוא כולל, מתי הוא מתאים, ומה מקבלים בסוף.</p>
+    </div>
+
+    <div class="C-row" id="C-row">
+      <div class="C-panel on" role="button" tabindex="0" aria-expanded="true">
+        <div class="img platform"></div>
+        <div class="clip"><div class="C-tab"><span>01</span><b>פיתוח פלטפורמות</b></div></div>
+        <div class="C-frost">
+          <small>01 · פיתוח פלטפורמות</small>
+          <h3>מערכת שנבנית סביב העבודה שלכם</h3>
+          <p>מערכות Web, פורטלים ואפליקציות, מאפיון ועד השקה והגרסה הבאה.</p>
+          <dl><dt>מתאים כש</dt><dd>העבודה רצה באקסלים, או שיש רעיון שצריך להפוך למוצר</dd><dt>כולל</dt><dd>מערכות ניהול, פורטלים, אפליקציות, MVP</dd><dt>התוצאה</dt><dd>שליטה בנתונים ומערכת שגדלה עם העסק</dd></dl>
+          <a class="btn" href="#">קראו עוד<svg class="ic"><use href="#caret"/></svg></a>
+        </div>
+      </div>
+      <div class="C-panel" role="button" tabindex="0" aria-expanded="false">
+        <div class="img commerce"></div>
+        <div class="clip"><div class="C-tab"><span>02</span><b>eCommerce ומסחר</b></div></div>
+        <div class="C-frost">
+          <small>02 · eCommerce ומסחר</small>
+          <h3>חנות שמדברת עם המחסן</h3>
+          <p>חנויות ומערכות הזמנה שמחוברות למלאי, לתשלומים ול-ERP.</p>
+          <dl><dt>מתאים כש</dt><dd>מוכרים בכמה ערוצים, או שהזמנות מטופלות ידנית</dd><dt>כולל</dt><dd>WooCommerce, הזמנות B2B, סליקה, סנכרון מלאי</dd><dt>התוצאה</dt><dd>מסע רכישה רציף ותמונה אחת של ההזמנות</dd></dl>
+          <a class="btn" href="#">קראו עוד<svg class="ic"><use href="#caret"/></svg></a>
+        </div>
+      </div>
+      <div class="C-panel" role="button" tabindex="0" aria-expanded="false">
+        <div class="img ai"></div>
+        <div class="clip"><div class="C-tab"><span>03</span><b>דאטה ו-AI</b></div></div>
+        <div class="C-frost">
+          <small>03 · דאטה ו-AI</small>
+          <h3>מידע שעובד בשבילכם</h3>
+          <p>עוזרים חכמים, ניתוח מסמכים, דשבורדים ואוטומציות בתוך המערכות הקיימות.</p>
+          <dl><dt>מתאים כש</dt><dd>הצוות עסוק בפעולות חוזרות, או שהמידע מפוזר</dd><dt>כולל</dt><dd>עוזרי AI, NLP, אוטומציה, BI</dd><dt>התוצאה</dt><dd>פחות עבודה ידנית והחלטות מבוססות נתונים</dd></dl>
+          <a class="btn" href="#">קראו עוד<svg class="ic"><use href="#caret"/></svg></a>
+        </div>
+      </div>
+      <div class="C-panel" role="button" tabindex="0" aria-expanded="false">
+        <div class="img maint"></div>
+        <div class="clip"><div class="C-tab"><span>04</span><b>ניהול ארגוני ותחזוקה</b></div></div>
+        <div class="C-frost">
+          <small>04 · ניהול ארגוני ותחזוקה</small>
+          <h3>מערכות מחוברות, לאורך שנים</h3>
+          <p>אינטגרציות בין המערכות שמפעילות את העסק, ותחזוקה שמשאירה אותן יציבות ומאובטחות.</p>
+          <dl><dt>מתאים כש</dt><dd>אותו נתון מוקלד בכמה מקומות, או שאין מי שמלווה</dd><dt>כולל</dt><dd>API, ERP ו-CRM, פורטלים פנימיים, תמיכה</dd><dt>התוצאה</dt><dd>מידע מסונכרן וכתובת אחת לאורך זמן</dd></dl>
+          <a class="btn" href="#">קראו עוד<svg class="ic"><use href="#caret"/></svg></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="C-foot"><a class="btn btn-main" href="#">סיפורי הצלחה<svg class="ic"><use href="#caret"/></svg></a></div>
+  </div>
+</section>
+
+<!-- ═════════════════════════ 4 ═════════════════════════ -->
+<section class="concept D" id="c4" aria-labelledby="D-t">
+  <div class="wrap">
+    <div class="label" style="border-color:#3a373e;color:#a7a2ad"><strong>אפשרות 4 · שכבות על כהה</strong><span style="color:#a7a2ad"><b style="color:#fff">הרעיון:</b> ארבעת התחומים הם לא רשימה, הם שכבות של אותה מערכת, בדיוק כמו הדיסקים בערימה של המעצבת. על רקע כהה הזכוכית בולטת, והסקשן נבדל מהסקשנים הבהירים סביבו.</span></div>
+    <div class="D-head" style="margin-top:70px">
+      <div>
+        <p class="eyebrow"><svg><use href="#chev"/></svg>מה אנחנו עושים</p>
+        <h2 class="h2" id="D-t">ארבע שכבות, מוצר אחד.<br><em>בונים, מחברים ומלווים, בלי להעביר ידיים.</em></h2>
+      </div>
+      <p>רוב הלקוחות שלנו נכנסים דרך שכבה אחת ונשארים איתנו בשכבות הבאות. כך כל מה שבנינו ממשיך לעבוד יחד.</p>
+    </div>
+
+    <div class="D-stack" id="D-stack">
+      <article class="D-layer on">
+        <button class="D-bar" aria-expanded="true"><span class="D-idx">01 / 04</span><span class="D-thumb img platform"></span><h3>פיתוח פלטפורמות</h3><span class="line">מערכות, פורטלים ואפליקציות שנבנות סביב העבודה שלכם.</span><span class="D-plus" aria-hidden="true"></span></button>
+        <div class="D-more"><div><div class="D-in">
+          <div class="D-big"><div class="img platform"></div></div>
+          <div><h4>מתי זה מתאים</h4><p>כשהמערכת הקיימת כבר לא מספיקה, כשהעבודה רצה באקסלים, או כשיש רעיון שצריך להפוך למוצר.</p><h4>התוצאה</h4><p>תהליך עבודה מדויק, שליטה בנתונים ומערכת שגדלה עם העסק.</p></div>
+          <div><h4>מה בונים</h4><ul><li>מערכות Web</li><li>מערכות ניהול</li><li>פורטלים</li><li>אפליקציות</li><li>MVP</li></ul><a class="btn" href="#">קראו עוד<svg class="ic"><use href="#caret"/></svg></a></div>
+        </div></div></div>
+      </article>
+      <article class="D-layer">
+        <button class="D-bar" aria-expanded="false"><span class="D-idx">02 / 04</span><span class="D-thumb img commerce"></span><h3>eCommerce ומסחר</h3><span class="line">חנויות והזמנות שמחוברות למלאי, לתשלומים ול-ERP.</span><span class="D-plus" aria-hidden="true"></span></button>
+        <div class="D-more"><div><div class="D-in">
+          <div class="D-big"><div class="img commerce"></div></div>
+          <div><h4>מתי זה מתאים</h4><p>כשמוכרים בכמה ערוצים, כשהזמנות מטופלות ידנית, או כשהחנות לא מדברת עם המלאי.</p><h4>התוצאה</h4><p>מסע רכישה רציף, פחות עבודה ידנית ותמונה אחת של הזמנות ומלאי.</p></div>
+          <div><h4>מה בונים</h4><ul><li>WooCommerce</li><li>הזמנות B2B</li><li>סליקה ותשלומים</li><li>סנכרון ERP</li></ul><a class="btn" href="#">קראו עוד<svg class="ic"><use href="#caret"/></svg></a></div>
+        </div></div></div>
+      </article>
+      <article class="D-layer">
+        <button class="D-bar" aria-expanded="false"><span class="D-idx">03 / 04</span><span class="D-thumb img ai"></span><h3>דאטה ו-AI</h3><span class="line">עוזרים חכמים, ניתוח מסמכים, BI ואוטומציה.</span><span class="D-plus" aria-hidden="true"></span></button>
+        <div class="D-more"><div><div class="D-in">
+          <div class="D-big"><div class="img ai"></div></div>
+          <div><h4>מתי זה מתאים</h4><p>כשהצוות מבזבז שעות על פעולות חוזרות, כשהמידע מפוזר, או כשקשה להפיק ממנו החלטות.</p><h4>התוצאה</h4><p>פחות עבודה ידנית, זמני טיפול קצרים יותר והחלטות מבוססות נתונים.</p></div>
+          <div><h4>מה בונים</h4><ul><li>עוזרי AI</li><li>NLP וניתוח מסמכים</li><li>אוטומציה</li><li>דשבורדים ו-BI</li></ul><a class="btn" href="#">קראו עוד<svg class="ic"><use href="#caret"/></svg></a></div>
+        </div></div></div>
+      </article>
+      <article class="D-layer">
+        <button class="D-bar" aria-expanded="false"><span class="D-idx">04 / 04</span><span class="D-thumb img maint"></span><h3>ניהול ארגוני ותחזוקה</h3><span class="line">אינטגרציות, ERP ו-CRM, ליווי ותחזוקה שוטפת.</span><span class="D-plus" aria-hidden="true"></span></button>
+        <div class="D-more"><div><div class="D-in">
+          <div class="D-big"><div class="img maint"></div></div>
+          <div><h4>מתי זה מתאים</h4><p>כשאותו נתון מוקלד בכמה מקומות, כשמערכות לא מדברות זו עם זו, או כשאין מי שמלווה אחרי ההשקה.</p><h4>התוצאה</h4><p>מידע מסונכרן, בלי כפילויות, וכתובת מקצועית אחת לאורך זמן.</p></div>
+          <div><h4>מה בונים</h4><ul><li>אינטגרציות API</li><li>ERP ו-CRM</li><li>פורטלים פנימיים</li><li>תחזוקה ותמיכה</li></ul><a class="btn" href="#">קראו עוד<svg class="ic"><use href="#caret"/></svg></a></div>
+        </div></div></div>
+      </article>
+    </div>
+
+    <div class="D-foot">
+      <p>מתחילים בשכבה אחת, וממשיכים יחד כשהעסק גדל.</p>
+      <a class="btn btn-main" href="#">סיפורי הצלחה<svg class="ic"><use href="#caret"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════════════════════ 5 ═════════════════════════ -->
+<section class="concept E" id="c5" aria-labelledby="E-t">
+  <div class="wrap">
+    <div class="label"><strong>אפשרות 5 · קלאסי</strong><span><b>הרעיון:</b> האפשרות הבטוחה. ארבעה כרטיסים בשורה, באותו דפוס שהמעצבת כבר בנתה לתחומי הפעילות, עם תוכן אמיתי בכל כרטיס. מתחת, שורת "ליווי ותחזוקה" מהסקשן שלה. בלי אינטראקציה, קל לבנות ועובד בכל מסך.</span></div>
+    <div class="E-head">
+      <div>
+        <p class="eyebrow"><svg><use href="#chev"/></svg>מה אנחנו עושים</p>
+        <h2 class="h2" id="E-t">אנחנו מפתחים פלטפורמות, פתרונות דאטה ו-AI ותוכנה לארגונים, חנויות וסטארטאפים.</h2>
+      </div>
+      <div>
+        <p>מאז 2010 אנחנו מאפיינים, מפתחים ומלווים מוצרים דיגיטליים, מתוך מיקוד בערך העסקי שהם מייצרים.</p>
+        <a class="btn btn-main" href="#">כל השירותים<svg class="ic"><use href="#caret"/></svg></a>
+      </div>
+    </div>
+
+    <div class="E-grid">
+      <article class="E-card">
+        <div class="glass"><div class="img platform"></div></div>
+        <h3>פיתוח פלטפורמות</h3>
+        <p>פלטפורמות בקוד Custom בקנה מידה ארגוני, מאתרי תדמית ועד פורטלים ומערכות Web מורכבות.</p>
+        <ul><li>מערכות Web וניהול</li><li>פורטלים ואפליקציות</li><li>אתרי תדמית מורכבים</li></ul>
+        <a class="btn" href="#">קראו עוד<svg class="ic"><use href="#caret"/></svg></a>
+      </article>
+      <article class="E-card">
+        <div class="glass"><div class="img commerce"></div></div>
+        <h3>eCommerce ומסחר</h3>
+        <p>חנויות WooCommerce ומערכות מסחר מותאמות, מהרכישה הראשונה ועד אינטגרציות ERP וסליקה.</p>
+        <ul><li>חנויות WooCommerce</li><li>מערכות הזמנות</li><li>סליקה וסנכרון ERP</li></ul>
+        <a class="btn" href="#">קראו עוד<svg class="ic"><use href="#caret"/></svg></a>
+      </article>
+      <article class="E-card">
+        <div class="glass"><div class="img ai"></div></div>
+        <h3>דאטה ו-AI</h3>
+        <p>בינה מלאכותית, NLP ואוטומציה כשכבה פונקציונלית בתוך המוצר הדיגיטלי, לא כגימיק.</p>
+        <ul><li>עוזרי AI</li><li>NLP וניתוח מסמכים</li><li>אוטומציה ו-BI</li></ul>
+        <a class="btn" href="#">קראו עוד<svg class="ic"><use href="#caret"/></svg></a>
+      </article>
+      <article class="E-card">
+        <div class="glass"><div class="img maint"></div></div>
+        <h3>ניהול ארגוני ותחזוקה</h3>
+        <p>פורטלים פנים-ארגוניים, אינטגרציות בין מערכות, אחסון ותחזוקה שוטפת עם ליווי אנושי 24/7.</p>
+        <ul><li>אינטגרציות API, ERP ו-CRM</li><li>פורטלים פנים-ארגוניים</li><li>אחסון, גיבוי וניטור</li></ul>
+        <a class="btn" href="#">קראו עוד<svg class="ic"><use href="#caret"/></svg></a>
+      </article>
+    </div>
+
+    <div class="E-care">
+      <div>
+        <h3>בכל שירות: ליווי ותחזוקה שוטפים</h3>
+        <p>הליווי בשותפות לאורך זמן הוא חלק בלתי נפרד מכל פרויקט, לא תוספת.</p>
+      </div>
+      <div class="E-care-cards">
+        <div class="E-c"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#8a3fd6" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9.8 9.2C8.6 7.9 7.4 7.3 6 7.3a4.7 4.7 0 0 0 0 9.4c1.4 0 2.6-.6 3.8-1.9L12 12l2.2-2.8c1.2-1.3 2.4-1.9 3.8-1.9a4.7 4.7 0 0 1 0 9.4c-1.4 0-2.6-.6-3.8-1.9"/></svg></span><h4>אותם אנשים, לאורך זמן</h4><p>מי שבנה את המערכת נשאר איתכם: אותו מספר טלפון ואותו צוות, לאורך כל חיי המוצר.</p></div>
+        <div class="E-c"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#8a3fd6" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></span><h4>תחזוקה שוטפת 24/7</h4><p>עדכוני אבטחה ותוכן, פיתוחים נוספים ותמיכה אנושית בעברית, בכל שעה.</p></div>
+        <div class="E-c"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#8a3fd6" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5 5 6.2v5.3c0 4.3 2.9 7.6 7 9 4.1-1.4 7-4.7 7-9V6.2z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg></span><h4>אחסון, גיבוי וניטור</h4><p>תשתית מאובטחת עם גיבוי יומי אוטומטי וניטור מתמיד, כדי שהאתר יישאר זמין.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<p class="end">הרינדורים נחתכו מייצוא 1x של הפיגמה. לפני עלייה לאוויר כדאי לייצא אותם ב-2x.</p>
+
+<script>
+/* 1 · sticky stage */
+(function(){
+  var list=document.getElementById('A-list'),items=[].slice.call(list.querySelectorAll('.A-item')),
+      imgs=document.querySelectorAll('.A-stage .img'),dots=[].slice.call(document.querySelectorAll('.A-dots button')),
+      tag=document.getElementById('A-tagtxt');
+  function set(i){items.forEach(function(el,k){el.classList.toggle('on',k===i)});
+    imgs.forEach(function(el,k){el.classList.toggle('on',k===i)});dots.forEach(function(el,k){el.classList.toggle('on',k===i);el.setAttribute('aria-pressed',k===i)});
+    tag.innerHTML='<span>0'+(i+1)+'</span>'+items[i].querySelector('h3').textContent;
+    list.classList.add('has-active');}
+  set(0);
+  dots.forEach(function(b){b.addEventListener('click',function(){var el=items[+b.dataset.go];
+    window.scrollTo({top:el.getBoundingClientRect().top+scrollY-140,behavior:'smooth'});set(+b.dataset.go)})});
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)set(+e.target.dataset.i)})},{rootMargin:'-45% 0px -45% 0px'});
+    items.forEach(function(el){io.observe(el)});
+  }
+})();
+
+/* 2 · problem first */
+(function(){
+  var P=[
+    {t:'העבודה מתנהלת באקסלים ובמיילים',s:[0,3],h:'מעבירים את העבודה למערכת אחת',p:'ממפים איך העבודה באמת זורמת היום, ובונים מערכת שמחליפה את הקבצים בלי לשנות את מה שעובד.',st:['שיחת מיפוי תהליכים עם הצוות','אפיון ועיצוב המסכים החשובים','פיתוח בשלבים והעברת הנתונים הקיימים']},
+    {t:'יש לנו רעיון וצריך להפוך אותו למוצר',s:[0],h:'מרעיון למוצר שאפשר להשיק',p:'מגדירים מה הגרסה הראשונה חייבת לכלול, בונים אותה מהר, ומשאירים בסיס שאפשר לגדול ממנו.',st:['אפיון ממוקד של MVP','עיצוב ופיתוח במחזורים קצרים','השקה, מדידה והגרסה הבאה']},
+    {t:'הזמנות מטופלות ידנית',s:[1,3],h:'הזמנה שזורמת לבד מהקופה למחסן',p:'מחברים את החנות או מערכת ההזמנות לכל מי שמטפל בהזמנה, כך שאף אחד לא מעתיק נתונים ביד.',st:['מיפוי מסלול ההזמנה מקצה לקצה','חיבור לסליקה, למלאי ולמשלוחים','התראות ודוחות לצוות']},
+    {t:'החנות לא מדברת עם ה-ERP',s:[1,3],h:'תמונה אחת של מלאי, מחירים והזמנות',p:'בונים סנכרון דו-כיווני בין החנות ל-ERP, עם ניטור שמתריע לפני שמשהו נשבר.',st:['בדיקת ה-API של ה-ERP הקיים','פיתוח שכבת סנכרון','ניטור ותחזוקה שוטפת']},
+    {t:'הצוות מבזבז שעות על פעולות חוזרות',s:[2],h:'אוטומציה במקום העתק-הדבק',p:'מזהים את הפעולות שחוזרות כל יום, ומעבירים אותן לאוטומציה או לעוזר AI שיושב בתוך המערכת.',st:['איתור הפעולות שגוזלות הכי הרבה זמן','בניית אוטומציה או עוזר AI','מדידת הזמן שנחסך']},
+    {t:'יש המון מידע ואין ממנו תובנות',s:[2,0],h:'מנתונים מפוזרים להחלטות',p:'מרכזים את המידע ממקורות שונים לדשבורד אחד, ומוסיפים שכבת AI שעונה על שאלות בשפה רגילה.',st:['איחוד מקורות המידע','דשבורדים לפי תפקיד','שאילתות בשפה חופשית']},
+    {t:'אותו נתון מוקלד בכמה מערכות',s:[3],h:'מחברים את המערכות שכבר יש לכם',p:'לא תמיד צריך מערכת חדשה. לרוב מספיק לחבר נכון את ה-CRM, ה-ERP והכלים הקיימים.',st:['מיפוי המערכות והנתונים','אינטגרציות API','מקור אמת אחד לכל נתון']},
+    {t:'אין מי שמלווה את המערכת אחרי ההשקה',s:[3],h:'אותו צוות, גם אחרי ההשקה',p:'לוקחים אחריות על המערכת לאורך זמן: עדכונים, אבטחה, גיבויים ופיתוחים נוספים, עם אנשים שמכירים את הקוד.',st:['סקירה טכנית של המצב הקיים','תוכנית תחזוקה וניטור','פיתוח שוטף לפי סדר עדיפויות']}
+  ];
+  var names=['פיתוח פלטפורמות','eCommerce ומסחר','דאטה ו-AI','ניהול ארגוני ותחזוקה'];
+  var chips=document.getElementById('B-chips'),cards=document.getElementById('B-cards'),fade=document.getElementById('B-fade');
+  P.forEach(function(x,i){var b=document.createElement('button');b.className='chip';b.type='button';b.textContent=x.t;b.setAttribute('aria-pressed','false');b.onclick=function(){pick(i)};chips.appendChild(b)});
+  var cur=-1;
+  function render(i){var x=P[i];
+    document.getElementById('B-tag').textContent='הגישה שלנו · '+x.s.map(function(k){return names[k]}).join(' + ');
+    document.getElementById('B-h').textContent=x.h;document.getElementById('B-p').textContent=x.p;
+    document.getElementById('B-steps').innerHTML=x.st.map(function(s,k){return '<li><span>'+(k+1)+'</span>'+s+'</li>'}).join('');
+    cards.classList.add('filtering');
+    [].forEach.call(cards.children,function(c){c.classList.toggle('match',x.s.indexOf(+c.dataset.s)>-1)});}
+  function pick(i){if(i===cur)return;
+    [].forEach.call(chips.children,function(b,k){b.setAttribute('aria-pressed',k===i?'true':'false')});
+    if(cur<0){render(i);cur=i;return}
+    cur=i;fade.classList.add('out');setTimeout(function(){render(i);fade.classList.remove('out')},260);}
+  pick(0);
+})();
+
+/* 3 · expanding panels */
+(function(){
+  var ps=[].slice.call(document.querySelectorAll('.C-panel'));
+  function open(p){ps.forEach(function(x){var on=x===p;x.classList.toggle('on',on);x.setAttribute('aria-expanded',on)})}
+  ps.forEach(function(p){p.addEventListener('click',function(e){if(e.target.closest('a'))return;open(p)});
+    p.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();open(p)}});});
+})();
+
+/* 4 · layers accordion */
+(function(){
+  var ls=[].slice.call(document.querySelectorAll('.D-layer'));
+  ls.forEach(function(l){l.querySelector('.D-bar').addEventListener('click',function(){
+    var was=l.classList.contains('on');
+    ls.forEach(function(x){x.classList.remove('on');x.querySelector('.D-bar').setAttribute('aria-expanded','false')});
+    if(!was){l.classList.add('on');l.querySelector('.D-bar').setAttribute('aria-expanded','true')}
+  })});
+})();
+
+/* nav highlight */
+(function(){
+  var links=document.querySelectorAll('.deck-nav a');
+  if(!('IntersectionObserver' in window))return;
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id)})}})},{rootMargin:'-40% 0px -55% 0px'});
+  document.querySelectorAll('.concept').forEach(function(s){io.observe(s)});
+})();
+</script>
+</body>
+</html>
